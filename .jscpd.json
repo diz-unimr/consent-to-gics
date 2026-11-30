@@ -21,6 +21,7 @@
     "**/*.svg",
     "**/*.zip",
     "**/*.bin",
+    "**/*.bat",
     "**/src/test/*.java"
   ],
   "ignorePattern": ["import .*;"]
