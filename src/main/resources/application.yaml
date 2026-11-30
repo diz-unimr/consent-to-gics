@@ -40,8 +40,6 @@ consent:
             client_id:
             client_secret:
 
-
-
 management:
   server:
     port: 8080
