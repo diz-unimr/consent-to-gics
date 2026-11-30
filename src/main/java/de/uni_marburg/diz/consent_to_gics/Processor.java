@@ -72,6 +72,9 @@ public class Processor {
 
     private void process(Consent consent) throws RuntimeException, HL7Exception {
         var params = mapper.map(consent);
+        if (params == null) {
+            return;
+        }
         log.info("{}", fhirContext.newJsonParser().encodeResourceToString(params));
 
         var result = fhirClient.addConsent(consent.consentTemplateId(), params);

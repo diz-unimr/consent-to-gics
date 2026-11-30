@@ -29,7 +29,8 @@ public class ConsentProperties {
     public static class In {
         @NonNull
         private Topic topic;
-        private String filter;
+        @NonNull
+        private String[] filter;
     }
 
     @Data

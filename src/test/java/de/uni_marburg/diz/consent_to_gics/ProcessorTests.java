@@ -42,10 +42,10 @@ public class ProcessorTests {
         var documents = "documents";
 
         var props = new ConsentProperties();
-        props.setIn(new ConsentProperties.In(new ConsentProperties.Topic(policies, documents)));
+        props.setIn(new ConsentProperties.In(new ConsentProperties.Topic(policies, documents), new String[]{"E-EDP62_0005764449"}));
         props.setOut(new ConsentProperties.Out(new ConsentProperties.Gics(new ConsentProperties.Fhir("http://ths/ttp-fhir/fhir/gics/"))));
 
-        var mapper = new Mapper();
+        var mapper = new Mapper(props);
         var fhirContext = FhirContext.forR4();
 
         // mock REST client
