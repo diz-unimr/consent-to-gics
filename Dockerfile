@@ -1,20 +1,20 @@
-FROM gradle:9.8.2-jdk25 AS build
-WORKDIR /home/gradle/src
-ENV GRADLE_USER_HOME /gradle
+FROM eclipse-temurin:25-jdk-jammy AS build
+
+WORKDIR /builder
+ENV GRADLE_USER_HOME=/gradle
 
 COPY build.gradle settings.gradle ./
 
 COPY --chown=gradle:gradle . .
-RUN gradle build --info && \
-    gradle jacocoTestReport && \
-    awk -F"," '{ instructions += $4 + $5; covered += $5 } END { print covered, "/", instructions, " instructions covered"; print 100*covered/instructions, "% covered" }' build/jacoco/coverage.csv && \
-    java -Djarmode=layertools -jar build/libs/*.jar extract
+RUN ./gradlew clean build --info && \
+    java -Djarmode=tools -jar build/libs/*.jar extract --layers --launcher --destination extracted
 
 FROM gcr.io/distroless/java25:nonroot
-WORKDIR /opt/fhir-merger
-COPY --from=build /home/gradle/src/dependencies/ ./
-COPY --from=build /home/gradle/src/spring-boot-loader/ ./
-COPY --from=build /home/gradle/src/application/ ./
+WORKDIR /opt/consent-to-gics
+COPY --from=build /builder/extracted/dependencies/ ./
+COPY --from=build /builder/extracted/spring-boot-loader/ ./
+COPY --from=build /builder/extracted/snapshot-dependencies/ ./
+COPY --from=build /builder/extracted/application/ ./
 
 USER nonroot
 ARG GIT_REF=""
@@ -23,7 +23,7 @@ ARG BUILD_TIME=""
 ARG VERSION=0.0.0
 ENV APP_VERSION=${VERSION} \
     SPRING_PROFILES_ACTIVE="prod"
-ENTRYPOINT ["java", "-XX:MaxRAMPercentage=90", "org.springframework.boot.loader.JarLauncher"]
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=90", "org.springframework.boot.loader.launch.JarLauncher"]
 
 HEALTHCHECK --interval=25s --timeout=3s --retries=2 CMD ["wget" ,"--no-verbose" ,"--tries=1","http://localhost:8080/actuator/health" ,"|" ,"grep", "UP","||","exit","1"]
 
