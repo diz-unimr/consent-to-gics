@@ -26,7 +26,7 @@ dependencies {
     implementation 'org.apache.kafka:kafka-streams'
     implementation 'ca.uhn.hapi:hapi-base:2.6.0'
     implementation 'ca.uhn.hapi:hapi-structures-v25:2.6.0'
-    implementation 'ca.uhn.hapi.fhir:hapi-fhir-base:8.12.1'
+    implementation 'ca.uhn.hapi.fhir:hapi-fhir-base:9.0.0'
     implementation 'ca.uhn.hapi.fhir:hapi-fhir-client:8.12.1'
     implementation 'ca.uhn.hapi.fhir:hapi-fhir-structures-r4:8.12.1'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
