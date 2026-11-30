@@ -1,6 +1,9 @@
 {
   "threshold": 0,
-  "reporters": ["html", "markdown"],
+  "reporters": [
+    "html",
+    "markdown"
+  ],
   "ignore": [
     "**/node_modules/**",
     "**/.git/**",
@@ -22,5 +25,8 @@
     "**/*.zip",
     "**/*.bin",
     "**/src/test/*.java"
+  ],
+  "ignorePattern": [
+    "import .*;"
   ]
 }
