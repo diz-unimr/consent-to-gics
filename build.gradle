@@ -42,19 +42,14 @@ test {
 }
 
 
-jacoco {
-//    toolVersion = "0.8.10"
-    reportsDirectory = layout.buildDirectory.dir('jacoco-reports')
-}
-
 jacocoTestReport {
     reports {
         xml.required = true
-        csv.required = true
-        csv.outputLocation = layout.buildDirectory.file('jacoco/coverage.csv')
-        html.outputLocation = layout.buildDirectory.dir('jacoco/html')
+        html.required = false
     }
 }
+
+check.dependsOn jacocoTestReport
 
 jar {
     enabled = false
