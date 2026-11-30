@@ -1,4 +1,3 @@
-REPOSITORY_KICS_ARGUMENTS: --exclude-paths dev --fail-on high
 JAVA_CHECKSTYLE_CONFIG_FILE: config/checkstyle/checkstyle.xml
 JAVA_CHECKSTYLE_FILTER_REGEX_EXCLUDE: (src/test/)
 ADDITIONAL_EXCLUDED_DIRECTORIES:
