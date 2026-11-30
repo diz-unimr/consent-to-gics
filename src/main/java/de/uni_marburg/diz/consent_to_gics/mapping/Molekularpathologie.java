@@ -28,7 +28,7 @@ import java.util.stream.Stream;
 
 public class Molekularpathologie {
 
-    private static final QuestionnaireResponse.QuestionnaireResponseItemComponent mandatoryPolicy = new QuestionnaireResponse.QuestionnaireResponseItemComponent()
+    private static final QuestionnaireResponse.QuestionnaireResponseItemComponent MANDATORY_POLICY = new QuestionnaireResponse.QuestionnaireResponseItemComponent()
         .setLinkId("Molekulargenetische_Untersuchung|1.0")
         .setAnswer(List.of(new QuestionnaireResponse.QuestionnaireResponseItemAnswerComponent()
             .setValue(new Coding("urn:oid:2.16.840.1.113883.3.1937.777.24.5.2", "2.16.840.1.113883.3.1937.777.24.5.2.1", "gültig"))));
@@ -52,7 +52,7 @@ public class Molekularpathologie {
             .setAuthored(consent.date())
             .setAuthor(patientRef)
             .setSource(patientRef)
-            .setItem(Stream.concat(Stream.of(mandatoryPolicy),
+            .setItem(Stream.concat(Stream.of(MANDATORY_POLICY),
                 consent
                     .policies()
                     .stream()
@@ -85,7 +85,7 @@ public class Molekularpathologie {
                 new CodeType(DataAbsentReason.UNSUPPORTED.toCode()))));
         // patient signature
         var consentSignature = new Signature()
-            .setType(List.of(Mapper.consentSignatureCoding))
+            .setType(List.of(Mapper.CONSENT_SIGNATURE))
             // todo which is the signature date?
             .setWhen(consent.date())
             .setWho(patientRef)
@@ -97,7 +97,7 @@ public class Molekularpathologie {
 
         // informing person signature
         var verificationSignature = new Signature()
-            .setType(List.of(Mapper.verificationSignatureCoding))
+            .setType(List.of(Mapper.VERIFICATION_SIGNATURE))
             // todo which is the signature date?
             .setWhen(consent.date())
             .setWho(new Reference().setDisplay(consent.informingPerson()))
