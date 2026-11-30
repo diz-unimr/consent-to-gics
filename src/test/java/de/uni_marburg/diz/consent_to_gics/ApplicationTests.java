@@ -8,7 +8,8 @@ import org.springframework.kafka.test.context.EmbeddedKafka;
 @SpringBootTest(useMainMethod = SpringBootTest.UseMainMethod.ALWAYS,
     properties = {
         "consent.in.topic.policies=policies",
-        "consent.in.topic.documents=documents"
+        "consent.in.topic.documents=documents",
+        "consent.in.filter=E-EDP62_0005764449"
     })
 public class ApplicationTests {
 

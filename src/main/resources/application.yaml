@@ -14,9 +14,9 @@ spring:
     bootstrap-servers: ${BOOTSTRAP_SERVERS:localhost:9092}
     security.protocol: ${SECURITY_PROTOCOL:PLAINTEXT}
     ssl:
-      trust-store-location: file://${SSL_TRUST_STORE_LOCATION_INTERNAL:/opt/fhir-merger/ssl/truststore.jks}
+      trust-store-location: file://${SSL_TRUST_STORE_LOCATION_INTERNAL:/opt/consent-to-gics/ssl/truststore.jks}
       trust-store-password: ${SSL_TRUST_STORE_PASSWORD}
-      key-store-location: file://${SSL_KEY_STORE_LOCATION_INTERNAL:/opt/fhir-merger/ssl/keystore.jks}
+      key-store-location: file://${SSL_KEY_STORE_LOCATION_INTERNAL:/opt/consent-to-gics/ssl/keystore.jks}
       key-store-password: ${SSL_KEY_STORE_PASSWORD}
     streams:
       application-id: consent-to-gics
@@ -26,19 +26,17 @@ consent:
     topic:
       policies:
       documents:
-    filter:
-  out:
-    gics:
-      fhir:
-        base-url:
-        auth:
-          basic:
-            user:
-            password:
-          oauth: # client credentials flow
-            endpoint:
-            client_id:
-            client_secret:
+    filter: "E-EDP62_0005764449"
+  out.gics.fhir:
+    base-url:
+    auth:
+      basic:
+        user:
+        password:
+      oauth: # client credentials flow
+        endpoint:
+        client_id:
+        client_secret:
 
 management:
   server:
