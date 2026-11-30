@@ -29,6 +29,7 @@ public class Processor {
     private final FhirClient fhirClient;
     private final Mapper mapper;
     private final FhirContext fhirContext;
+    private final Duration joinWindow = Duration.ofMinutes(5);
 
     public Processor(ConsentProperties properties,
                      Serde<ORU_R01> oruSerde,
@@ -54,7 +55,7 @@ public class Processor {
             Consumed.with(new StringSerde(), mdmSerde)).filter((_, v) -> hasMapping(v));
 
         policies.join(documents, Consent::new,
-                JoinWindows.ofTimeDifferenceWithNoGrace(Duration.ofMinutes(5)),
+                JoinWindows.ofTimeDifferenceWithNoGrace(joinWindow),
                 StreamJoined.with(Serdes.String(), oruSerde, mdmSerde).withStoreName("consent")
 
             )
