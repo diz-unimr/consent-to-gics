@@ -21,9 +21,11 @@ The following environment variables can be set:
 | SPRING_KAFKA_STREAMS_APPLICATIONID        | consent-to-gics                         | Kafka consumer group name                                             |
 | BOOTSTRAP_SERVERS                         | localhost:9092                          | Kafka brokers                                                         |
 | SECURITY_PROTOCOL                         | PLAINTEXT                               | Kafka communication protocol                                          |
-| SSL_TRUST_STORE_LOCATION_INTERNAL         | /opt/consent-to-gics/ssl/truststore.jks | Truststore location                                                   |
+| SPRING_KAFKA_SSL_TRUSTSTORETYPE           | PKCS12                                  | Truststore type                                                       |
+| SSL_TRUST_STORE_LOCATION_INTERNAL         | /opt/consent-to-gics/ssl/truststore.p21 | Truststore location                                                   |
 | SSL_TRUST_STORE_PASSWORD                  |                                         | Truststore password (if using `SECURITY_PROTOCOL=SSL`)                |
-| SSL_KEY_STORE_LOCATION_INTERNAL           | /opt/consent-to-gics/ssl/keystore.jks   | Keystore location                                                     |
+| SPRING_KAFKA_SSL_KEYSTORETYPE             | PKCS12                                  | Keystore type                                                         |
+| SSL_KEY_STORE_LOCATION_INTERNAL           | /opt/consent-to-gics/ssl/keystore.p21   | Keystore location                                                     |
 | SSL_KEY_STORE_PASSWORD                    |                                         | Keystore password (if using `SECURITY_PROTOCOL=SSL`)                  |
 | SSL_TRUST_STORE_PASSWORD                  |                                         | Truststore password (if using `SECURITY_PROTOCOL=SSL`)                |
 | CONSENT_IN_TOPIC_POLICIES                 |                                         | Kafka input topic for consent policies                                |
