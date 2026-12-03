@@ -6,7 +6,9 @@ ENV GRADLE_USER_HOME=/gradle
 COPY build.gradle settings.gradle ./
 
 COPY --chown=gradle:gradle . .
-RUN ./gradlew clean build --info && \
+RUN keytool -import -trustcacerts -cacerts -noprompt -storepass changeit \
+    -alias rka_ca -file cert/RKA_CA.crt && \
+    ./gradlew clean build --info && \
     java -Djarmode=tools -jar build/libs/*.jar extract --layers --launcher --destination extracted
 
 FROM gcr.io/distroless/java25:nonroot
