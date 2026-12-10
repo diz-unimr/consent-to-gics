@@ -12,6 +12,7 @@ RUN keytool -import -trustcacerts -cacerts -noprompt -storepass changeit \
     java -Djarmode=tools -jar build/libs/*.jar extract --layers --launcher --destination extracted
 
 FROM gcr.io/distroless/java25:nonroot
+COPY --from=build /opt/java/openjdk/lib/security/cacerts /etc/ssl/certs/java/cacerts
 WORKDIR /opt/consent-to-gics
 COPY --from=build /builder/extracted/dependencies/ ./
 COPY --from=build /builder/extracted/spring-boot-loader/ ./
