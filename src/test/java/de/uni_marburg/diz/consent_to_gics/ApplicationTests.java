@@ -9,7 +9,8 @@ import org.springframework.kafka.test.context.EmbeddedKafka;
     properties = {
         "consent.in.topic.policies=policies",
         "consent.in.topic.documents=documents",
-        "consent.in.filter=E-EDP62_0005764449"
+        "consent.in.filter=E-EDP62_0005764449",
+        "consent.out.gics.fhir.baseUrl=http.//localhost/fhir"
     })
 public class ApplicationTests {
 

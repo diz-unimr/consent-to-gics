@@ -1,6 +1,5 @@
 package de.uni_marburg.diz.consent_to_gics;
 
-import ca.uhn.fhir.context.FhirContext;
 import ca.uhn.hl7v2.HL7Exception;
 import ca.uhn.hl7v2.model.v25.message.MDM_T02;
 import ca.uhn.hl7v2.model.v25.message.ORU_R01;
@@ -28,21 +27,18 @@ public class Processor {
     private final Serde<MDM_T02> mdmSerde;
     private final FhirClient fhirClient;
     private final Mapper mapper;
-    private final FhirContext fhirContext;
     private final Duration joinWindow = Duration.ofMinutes(5);
 
     public Processor(ConsentProperties properties,
                      Serde<ORU_R01> oruSerde,
                      Serde<MDM_T02> mdmSerde,
                      Mapper mapper,
-                     FhirClient fhirClient,
-                     FhirContext fhirContext) {
+                     FhirClient fhirClient) {
         this.properties = properties;
         this.oruSerde = oruSerde;
         this.mdmSerde = mdmSerde;
         this.mapper = mapper;
         this.fhirClient = fhirClient;
-        this.fhirContext = fhirContext;
     }
 
     @Autowired
