@@ -1,7 +1,11 @@
 package de.uni_marburg.diz.consent_to_gics.configuration;
 
-import lombok.Data;
-import lombok.NonNull;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.annotation.EnableKafkaStreams;
@@ -11,60 +15,82 @@ import org.springframework.validation.annotation.Validated;
 @EnableKafkaStreams
 @ConfigurationProperties(prefix = "consent")
 @Validated
-@Data
+@Getter
+@Setter
 public class ConsentProperties {
 
+    @Valid
     private In in;
+    @Valid
     private Out out;
 
-    @Data
+    @Getter
+    @Setter
+    @AllArgsConstructor
     public static class Topic {
-        @NonNull
+        @NotBlank
         private String policies;
-        @NonNull
+        @NotBlank
         private String documents;
     }
 
-    @Data
+    @Getter
+    @Setter
+    @AllArgsConstructor
     public static class In {
-        @NonNull
+        @NotNull
+        @Valid
         private Topic topic;
-        @NonNull
+        @NotNull
         private String[] filter;
     }
 
-    @Data
+    @Getter
+    @Setter
+    @AllArgsConstructor
     public static class Out {
-        @NonNull
+        @NotNull
+        @Valid
         private Gics gics;
     }
 
-    @Data
+    @Getter
+    @Setter
+    @AllArgsConstructor
     public static class Gics {
-        @NonNull
+        @NotNull
+        @Valid
         private Fhir fhir;
     }
 
-    @Data
+    @Getter
+    @Setter
+    @AllArgsConstructor
     public static class Fhir {
-        @NonNull
+        @NotBlank
         private String baseUrl;
         private Auth auth;
     }
 
-    @Data
+    @Getter
+    @Setter
+    @AllArgsConstructor
     public static class Auth {
         private Basic basic;
         private OAuth oauth;
     }
 
-    @Data
+    @Getter
+    @Setter
+    @AllArgsConstructor
     public static class Basic {
         private String user;
         private String password;
     }
 
-    @Data
+    @Getter
+    @Setter
+    @AllArgsConstructor
     public static class OAuth {
         private String endpoint;
         private String clientId;
