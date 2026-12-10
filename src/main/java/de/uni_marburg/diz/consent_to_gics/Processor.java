@@ -75,10 +75,9 @@ public class Processor {
         if (params == null) {
             return;
         }
-        log.info("{}", fhirContext.newJsonParser().encodeResourceToString(params));
 
         var result = fhirClient.addConsent(consent.consentTemplateId(), params);
-        log.info("{}", result);
+        log.trace("{}", result);
     }
 
     boolean hasMapping(ORU_R01 oru) {
