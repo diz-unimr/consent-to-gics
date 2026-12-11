@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 
 
 @Slf4j
@@ -42,7 +43,7 @@ public class Mapper {
     }
 
     public boolean hasMapping(String consentTemplateId) {
-        return mappings.containsKey(consentTemplateId);
+        return consentTemplateId != null && mappings.containsKey(consentTemplateId);
     }
 
     public Parameters map(Consent consent) throws HL7Exception {
@@ -54,13 +55,28 @@ public class Mapper {
         return null;
     }
 
-    public static Coding parsePolicyValue(String policyItem) {
-        var policyValue = policyItem.split("_")[1];
-        return switch (policyValue) {
+    public static Policy parsePolicy(String policyItem, Function<String, String> policyIdParser) {
+        if (policyItem == null) {
+            return null;
+        }
+        var parts = policyItem.split("_(?!.*_)", 2);
+        if (parts.length != 2) {
+            return null;
+        }
+
+        var policyName = policyIdParser.apply(parts[0]);
+        var policyValue = switch (parts[1]) {
             case "yes" -> YES_ANSWER;
             case "no" -> NO_ANSWER;
-            default -> throw new IllegalArgumentException(String.format("Unexpected policy value: %s", policyValue));
+            default -> null;
         };
+        if (policyName == null || policyValue == null) {
+            return null;
+        }
+        return new Policy(policyName, policyValue);
+    }
+
+    public record Policy(String name, Coding value) {
     }
 }
 

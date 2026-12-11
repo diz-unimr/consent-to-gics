@@ -23,6 +23,7 @@ import org.hl7.fhir.r4.model.StringType;
 import org.hl7.fhir.r4.model.codesystems.DataAbsentReason;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Stream;
 
 
@@ -56,10 +57,12 @@ public class Molekularpathologie {
                 consent
                     .policies()
                     .stream()
-                    .map(i -> new QuestionnaireResponse.QuestionnaireResponseItemComponent()
-                        .setLinkId(parsePolicyId(i))
+                    .map(p -> Mapper.parsePolicy(p, Molekularpathologie::parsePolicyId))
+                    .filter(Objects::nonNull)
+                    .map(p -> new QuestionnaireResponse.QuestionnaireResponseItemComponent()
+                        .setLinkId(p.name())
                         .setAnswer(List.of(new QuestionnaireResponse.QuestionnaireResponseItemAnswerComponent()
-                            .setValue(Mapper.parsePolicyValue(i)))))
+                            .setValue(p.value()))))
             ).toList());
         questionnaire.setId("2").setLanguage("de");
 
@@ -139,7 +142,7 @@ public class Molekularpathologie {
             case "custom.RB-consent-Rekontaktierung-Arzt" -> "Kontaktaufnahme_Arzt|1.0";
             case "custom.RB-consent-Probenverwendung" -> "Auswertung_Projekte|1.0";
             case "custom.RB-consent-Ergebnisauswertung" -> "Auswertung_MTB|1.0";
-            default -> throw new IllegalArgumentException(String.format("Unexpected policy id: %s", policyId));
+            default -> null;
         };
     }
 }
