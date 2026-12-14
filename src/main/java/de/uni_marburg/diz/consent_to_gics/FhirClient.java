@@ -60,14 +60,10 @@ public class FhirClient {
     }
 
     private boolean isDuplicateError(UnprocessableEntityException e) {
-        try {
-            if (e.getOperationOutcome() instanceof OperationOutcome outcome) {
-                return outcome.getIssue().stream().map(OperationOutcome.OperationOutcomeIssueComponent::getDiagnostics)
-                    .filter(Objects::nonNull)
-                    .anyMatch(d -> d.startsWith("signed consent for consent template with name") && d.endsWith("already exists"));
-            }
-        } catch (RuntimeException r) {
-            log.warn("Failed to parse UnprocessableEntity response from gICS", r);
+        if (e.getOperationOutcome() instanceof OperationOutcome outcome) {
+            return outcome.getIssue().stream().map(OperationOutcome.OperationOutcomeIssueComponent::getDiagnostics)
+                .filter(Objects::nonNull)
+                .anyMatch(d -> d.startsWith("signed consent for consent template with name") && d.endsWith("already exists"));
         }
         return false;
     }
