@@ -3,8 +3,10 @@ package de.uni_marburg.diz.consent_to_gics;
 import ca.uhn.fhir.context.FhirContext;
 import ca.uhn.fhir.rest.client.api.IGenericClient;
 import ca.uhn.fhir.rest.client.exceptions.FhirClientConnectionException;
+import ca.uhn.fhir.rest.server.exceptions.UnprocessableEntityException;
 import lombok.extern.slf4j.Slf4j;
 import org.hl7.fhir.r4.model.Bundle;
+import org.hl7.fhir.r4.model.OperationOutcome;
 import org.hl7.fhir.r4.model.Parameters;
 import org.springframework.retry.RetryCallback;
 import org.springframework.retry.RetryContext;
@@ -18,6 +20,7 @@ import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.ResourceAccessException;
 
 import java.util.HashMap;
+import java.util.Objects;
 
 @Slf4j
 @Service
@@ -43,9 +46,30 @@ public class FhirClient {
         log.trace("{}", fhirContext.newJsonParser().encodeResourceToString(params));
 
         return retryTemplate.execute(
-            ctx -> client.operation().onServer().named("addConsent")
+            _ -> client.operation().onServer().named("addConsent")
                 .withParameters(params).returnResourceType(Bundle.class)
-                .execute());
+                .execute(),
+            ctx -> {
+                Throwable t = ctx.getLastThrowable();
+                if (t instanceof UnprocessableEntityException e && isDuplicateError(e)) {
+                    return null;
+                }
+                throw new RuntimeException(t);
+            }
+        );
+    }
+
+    private boolean isDuplicateError(UnprocessableEntityException e) {
+        try {
+            if (e.getOperationOutcome() instanceof OperationOutcome outcome) {
+                return outcome.getIssue().stream().map(OperationOutcome.OperationOutcomeIssueComponent::getDiagnostics)
+                    .filter(Objects::nonNull)
+                    .anyMatch(d -> d.startsWith("signed consent for consent template with name") && d.endsWith("already exists"));
+            }
+        } catch (RuntimeException r) {
+            log.warn("Failed to parse UnprocessableEntity response from gICS", r);
+        }
+        return false;
     }
 
     static RetryTemplate defaultTemplate() {
@@ -62,7 +86,7 @@ public class FhirClient {
         retryable.put(ResourceAccessException.class, true);
         retryable.put(FhirClientConnectionException.class, true);
 
-        var retryPolicy = new SimpleRetryPolicy(RETRY_MAX_ATTEMPTS, retryable);
+        var retryPolicy = new SimpleRetryPolicy(RETRY_MAX_ATTEMPTS, retryable, true);
 
         retryTemplate.setRetryPolicy(retryPolicy);
 

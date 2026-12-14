@@ -7,6 +7,7 @@ spring:
     consumer:
       properties:
         spring.json.use.type.headers: false
+        auto.offset.reset: earliest
     producer:
       compression-type: gzip
       properties:
@@ -22,6 +23,8 @@ spring:
       key-store-password: ${SSL_KEY_STORE_PASSWORD}
     streams:
       application-id: consent-to-gics
+      properties:
+        auto.offset.reset: earliest
 
 consent:
   in:
