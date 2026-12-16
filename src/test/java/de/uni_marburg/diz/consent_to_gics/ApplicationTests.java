@@ -4,6 +4,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.test.context.EmbeddedKafka;
 
+import java.util.TimeZone;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
 @EmbeddedKafka(partitions = 1, ports = 9092)
 @SpringBootTest(useMainMethod = SpringBootTest.UseMainMethod.ALWAYS,
     properties = {
@@ -16,6 +20,8 @@ public class ApplicationTests {
 
     @Test
     void contextLoads() {
+        assertThat(TimeZone.getDefault()).isEqualTo(
+            TimeZone.getTimeZone("Europe/Berlin"));
     }
 
 }
