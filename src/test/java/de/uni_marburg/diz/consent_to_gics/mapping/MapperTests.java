@@ -1,6 +1,5 @@
-package de.uni_marburg.diz.consent_to_gics.mapper;
+package de.uni_marburg.diz.consent_to_gics.mapping;
 
-import de.uni_marburg.diz.consent_to_gics.mapping.Mapper;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
