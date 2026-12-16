@@ -82,6 +82,10 @@ public class Processor {
     }
 
     boolean hasMapping(MDM_T02 mdm) {
+        // discard the consent protocol document
+        if ("PRO".equals(mdm.getTXA().getTxa2_DocumentType().getValue())) {
+            return false;
+        }
         var templateId = mdm.getOBXNTE().getOBX().getObx3_ObservationIdentifier().getIdentifier().getValue();
         return mapper.hasMapping(templateId);
     }

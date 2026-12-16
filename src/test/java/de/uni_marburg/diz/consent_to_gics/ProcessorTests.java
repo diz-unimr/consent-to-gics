@@ -38,6 +38,9 @@ public class ProcessorTests {
     @Value("classpath:consent_document.hl7")
     private Resource hl7Document;
 
+    @Value("classpath:consent_protocol.hl7")
+    private Resource hl7Protocol;
+
     @Autowired
     private Mapper mapper;
 
@@ -74,6 +77,7 @@ public class ProcessorTests {
             // create input records
             policiesTopic.pipeInput("test", hl7Policies.getContentAsString(StandardCharsets.UTF_8));
             documentsTopic.pipeInput("test", hl7Document.getContentAsString(StandardCharsets.UTF_8));
+            documentsTopic.pipeInput("test", hl7Protocol.getContentAsString(StandardCharsets.UTF_8));
 
             // 'addConsent' operation called
             verify(mockClient, times(1));
