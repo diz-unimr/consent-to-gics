@@ -31,7 +31,7 @@ consent:
     topic:
       policies:
       documents:
-    filter: "E-EDP62_0005764449"
+    filter: "E-EDP62_0005764449,E-EDP38_0005764449"
   out.gics.fhir:
     base-url:
     auth:

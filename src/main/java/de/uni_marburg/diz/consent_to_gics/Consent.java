@@ -36,7 +36,6 @@ public class Consent {
     }
 
     public Date date() throws DataTypeException {
-        // TODO verify date
         return document.getTXA().getTxa4_ActivityDateTime().getTime().getValueAsDate();
     }
 
@@ -71,7 +70,7 @@ public class Consent {
         }
     }
 
-    public String documentFileNme() {
+    public String documentFileName() {
         return document.getTXA().getTxa16_UniqueDocumentFileName().getValue();
     }
 
