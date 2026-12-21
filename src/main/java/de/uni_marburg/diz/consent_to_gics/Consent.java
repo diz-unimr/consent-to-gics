@@ -21,7 +21,7 @@ public class Consent {
     private final ORU_R01 policies;
     private final MDM_T02 document;
 
-    Consent(ORU_R01 policies, MDM_T02 document) {
+    public Consent(ORU_R01 policies, MDM_T02 document) {
         this.policies = policies;
         this.document = document;
     }
@@ -31,7 +31,7 @@ public class Consent {
             .getOBR().getObr4_UniversalServiceIdentifier().getIdentifier().getValue();
     }
 
-    public String patientId() throws HL7Exception {
+    public String patientId() {
         return policies.getPATIENT_RESULT().getPATIENT().getPID().getPid3_PatientIdentifierList(0).getCx1_IDNumber().getValue();
     }
 
@@ -43,9 +43,6 @@ public class Consent {
         try {
             return policies.getPATIENT_RESULT().getORDER_OBSERVATION().getOBSERVATIONAll()
                 .stream().map(ORU_R01_OBSERVATION::getOBX)
-                .filter(o -> !o.getObx3_ObservationIdentifier()
-                    .getIdentifier()
-                    .getValue().equals("Arztdaten"))
                 .map(o -> o.getObx5_ObservationValue(0).getData().toString())
                 .filter(Objects::nonNull)
                 .toList();
@@ -54,20 +51,16 @@ public class Consent {
         }
     }
 
-    public String informingPerson() {
-        try {
-            return policies.getPATIENT_RESULT().getORDER_OBSERVATION().getOBSERVATIONAll()
-                .stream()
-                .filter(o -> o.getOBX()
-                    .getObx3_ObservationIdentifier()
-                    .getIdentifier()
-                    .getValue().equals("Arztdaten"))
-                .findAny()
-                .map(o -> o.getOBX().getObx5_ObservationValue(0).getData().toString())
-                .orElseThrow();
-        } catch (HL7Exception e) {
-            throw new RuntimeException(e);
-        }
+    public String informingPerson() throws HL7Exception {
+        return policies.getPATIENT_RESULT().getORDER_OBSERVATION().getOBSERVATIONAll()
+            .stream()
+            .filter(o -> "Arztdaten".equals(o.getOBX()
+                .getObx3_ObservationIdentifier()
+                .getIdentifier()
+                .getValue()))
+            .findAny()
+            .map(o -> o.getOBX().getObx5_ObservationValue(0).getData().toString())
+            .orElse("ohne MA Unterschrift");
     }
 
     public String documentFileName() {

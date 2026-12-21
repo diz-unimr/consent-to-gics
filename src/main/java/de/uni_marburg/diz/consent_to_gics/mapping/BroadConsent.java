@@ -1,29 +1,18 @@
 package de.uni_marburg.diz.consent_to_gics.mapping;
 
-import org.hl7.fhir.r4.model.QuestionnaireResponse;
 import org.springframework.context.annotation.Conditional;
 import org.springframework.stereotype.Component;
-
-import java.util.List;
-import java.util.Objects;
 
 @Component("E-EDP38_0005764449")
 @Conditional(OnConsentEnabled.class)
 public class BroadConsent implements IConsentMapper {
 
     public String template() {
-        return "MII/Patienteneinwilligung+MII|1.6.m";
+        return "Patienteneinwilligung+MII|1.6.m";
     }
 
-    public List<QuestionnaireResponse.QuestionnaireResponseItemComponent> policies(List<String> policies) {
-        return policies
-            .stream()
-            .map(this::parsePolicy)
-            .filter(Objects::nonNull)
-            .map(p -> new QuestionnaireResponse.QuestionnaireResponseItemComponent()
-                .setLinkId(p.name())
-                .setAnswer(List.of(new QuestionnaireResponse.QuestionnaireResponseItemAnswerComponent()
-                    .setValue(p.value())))).toList();
+    public String domain() {
+        return "MII";
     }
 
     public String parsePolicyId(String policyItem) {
