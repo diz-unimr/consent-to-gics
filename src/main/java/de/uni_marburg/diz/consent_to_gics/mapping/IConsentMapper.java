@@ -24,6 +24,7 @@ import org.hl7.fhir.r4.model.codesystems.DataAbsentReason;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Stream;
 
 public interface IConsentMapper {
 
@@ -55,7 +56,7 @@ public interface IConsentMapper {
             .setAuthored(consent.date())
             .setAuthor(patientRef)
             .setSource(patientRef)
-            .setItem(policies(consent.policies()));
+            .setItem(policies(consent.policies()).toList());
         questionnaire.setId("2").setLanguage("de");
 
         var docData = new Base64BinaryType();
@@ -125,7 +126,7 @@ public interface IConsentMapper {
         return params;
     }
 
-    default List<QuestionnaireResponse.QuestionnaireResponseItemComponent> policies(List<String> policies) {
+    default Stream<QuestionnaireResponse.QuestionnaireResponseItemComponent> policies(List<String> policies) {
         return
             policies
                 .stream()
@@ -134,7 +135,7 @@ public interface IConsentMapper {
                 .map(p -> new QuestionnaireResponse.QuestionnaireResponseItemComponent()
                     .setLinkId(p.name())
                     .setAnswer(List.of(new QuestionnaireResponse.QuestionnaireResponseItemAnswerComponent()
-                        .setValue(p.value())))).toList();
+                        .setValue(p.value()))));
     }
 
     default Policy parsePolicy(String policyItem) {
