@@ -21,7 +21,11 @@ public class Molekularpathologie implements IConsentMapper {
 
 
     public String template() {
-        return "molekularpathologie/Patienteneinwilligung+Molekularpathologie|1.0";
+        return "Patienteneinwilligung+Molekularpathologie|1.0";
+    }
+
+    public String domain() {
+        return "molekularpathologie";
     }
 
     public List<QuestionnaireResponse.QuestionnaireResponseItemComponent> policies(List<String> policies) {

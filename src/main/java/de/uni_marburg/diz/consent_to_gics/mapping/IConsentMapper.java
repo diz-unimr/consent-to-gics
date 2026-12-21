@@ -23,6 +23,7 @@ import org.hl7.fhir.r4.model.StringType;
 import org.hl7.fhir.r4.model.codesystems.DataAbsentReason;
 
 import java.util.List;
+import java.util.Objects;
 
 public interface IConsentMapper {
 
@@ -33,7 +34,7 @@ public interface IConsentMapper {
 
     String template();
 
-    List<QuestionnaireResponse.QuestionnaireResponseItemComponent> policies(List<String> policies);
+    String domain();
 
     default Parameters map(Consent consent) throws HL7Exception {
         var params = new Parameters();
@@ -48,7 +49,7 @@ public interface IConsentMapper {
         var patientRef = new Reference(String.format("Patient/%s", patient.getId()));
 
         var questionnaire = new QuestionnaireResponse()
-            .setQuestionnaire(String.format("https://ths-greifswald.de/fhir/gics/QuestionnaireComposed/%s", template()))
+            .setQuestionnaire(String.format("https://ths-greifswald.de/fhir/gics/QuestionnaireComposed/%s/%s", domain(), template()))
             .setStatus(QuestionnaireResponse.QuestionnaireResponseStatus.COMPLETED)
             .setSubject(patientRef)
             .setAuthored(consent.date())
@@ -118,13 +119,25 @@ public interface IConsentMapper {
         params.addParameter().setName("documentReference")
             .setResource(docRef);
         params.addParameter().setName("domain")
-            .setValue(new StringType("molekularpathologie"));
+            .setValue(new StringType(domain()));
         params.addParameter().setName("provenance")
             .setResource(provenance);
         return params;
     }
 
-    default Mapper.Policy parsePolicy(String policyItem) {
+    default List<QuestionnaireResponse.QuestionnaireResponseItemComponent> policies(List<String> policies) {
+        return
+            policies
+                .stream()
+                .map(this::parsePolicy)
+                .filter(Objects::nonNull)
+                .map(p -> new QuestionnaireResponse.QuestionnaireResponseItemComponent()
+                    .setLinkId(p.name())
+                    .setAnswer(List.of(new QuestionnaireResponse.QuestionnaireResponseItemAnswerComponent()
+                        .setValue(p.value())))).toList();
+    }
+
+    default Policy parsePolicy(String policyItem) {
         if (policyItem == null) {
             return null;
         }
@@ -142,8 +155,11 @@ public interface IConsentMapper {
         if (policyName == null || policyValue == null) {
             return null;
         }
-        return new Mapper.Policy(policyName, policyValue);
+        return new Policy(policyName, policyValue);
     }
 
     String parsePolicyId(String policyItem);
+
+    record Policy(String name, Coding value) {
+    }
 }
