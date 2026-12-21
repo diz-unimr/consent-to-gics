@@ -6,7 +6,6 @@ import org.springframework.context.annotation.Conditional;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Stream;
 
 
@@ -28,17 +27,10 @@ public class Molekularpathologie implements IConsentMapper {
         return "molekularpathologie";
     }
 
-    public List<QuestionnaireResponse.QuestionnaireResponseItemComponent> policies(List<String> policies) {
+    public Stream<QuestionnaireResponse.QuestionnaireResponseItemComponent> policies(List<String> policies) {
         return Stream.concat(Stream.of(MANDATORY_POLICY),
-            policies
-                .stream()
-                .map(this::parsePolicy)
-                .filter(Objects::nonNull)
-                .map(p -> new QuestionnaireResponse.QuestionnaireResponseItemComponent()
-                    .setLinkId(p.name())
-                    .setAnswer(List.of(new QuestionnaireResponse.QuestionnaireResponseItemAnswerComponent()
-                        .setValue(p.value()))))
-        ).toList();
+            IConsentMapper.super.policies(policies)
+        );
     }
 
     public String parsePolicyId(String policyItem) {
